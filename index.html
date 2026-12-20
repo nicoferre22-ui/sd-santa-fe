@@ -275,7 +275,7 @@
         <label>Descripción<textarea id="productDescription" rows="2"></textarea></label>
         <label>Precio de venta<input id="productPrice" type="number" min="0" step="0.01" required></label>
         <label>Categoría<select id="productCategory" required></select></label>
-        <label>Imagen (URL)<input id="productImage" type="url" placeholder="https://..."></label>
+        <label>Imagen (URL)<input id="productImage" type="url" placeholder="https://..."></label><label>O subir una imagen desde el dispositivo<input id="productImageFile" type="file" accept="image/*"></label><small class="admin-message">Para subir archivos hay que crear el bucket público product-images en Supabase.</small>
         <div class="admin-actions"><button class="button" type="submit">Guardar producto</button><button class="admin-secondary" type="button" id="cancelProductEdit">Limpiar</button></div>
         <p class="admin-message" id="productMessage" role="status"></p>
       </form>
