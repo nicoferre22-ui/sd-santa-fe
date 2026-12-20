@@ -1,0 +1,131 @@
+// Catálogo público SD_SANTA FE conectado a Supabase.
+(function () {
+  const SUPABASE_URL = "https://pjvoxdppnffhnjuvohjc.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_yI5JXx8KxHYtsSBxjh84nQ_Y_98hIuq";
+  const CONTACTS = ["5493424462049", "5493424632865"];
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  const cart = [];
+  let products = [];
+  let categories = [];
+  const money = v => new Intl.NumberFormat("es-AR", {style:"currency",currency:"ARS",maximumFractionDigits:0}).format(v || 0);
+  const esc = v => String(v == null ? "" : v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+
+  document.getElementById("instagramLink").href = "https://www.instagram.com/sd_santafe/";
+  document.getElementById("year").textContent = new Date().getFullYear();
+  document.getElementById("whatsappFloat").href = "https://wa.me/" + CONTACTS[0];
+  document.getElementById("whatsappText").href = "https://wa.me/" + CONTACTS[0];
+  document.getElementById("menuToggle").addEventListener("click", () => {
+    const links = document.getElementById("navLinks");
+    const open = links.classList.toggle("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", open);
+  });
+  document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+    document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+  }));
+
+  function renderFilters() {
+    const filters = document.querySelector(".filters");
+    filters.innerHTML = '<button class="filter active" data-filter="todos">Todos</button>' +
+      categories.map(c => '<button class="filter" data-filter="' + esc(c.id) + '">' + esc(c.name) + '</button>').join("");
+    filters.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      filters.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+      button.classList.add("active");
+      renderProducts(button.dataset.filter);
+    }));
+  }
+
+  function renderProducts(filter) {
+    const grid = document.getElementById("productGrid");
+    const visible = products.filter(p => !filter || filter === "todos" || p.category_id === filter);
+    if (!visible.length) {
+      grid.innerHTML = '<p class="empty-note">Todavía no hay prendas publicadas en esta categoría.</p>';
+      return;
+    }
+    grid.innerHTML = visible.map(p => {
+      const variants = (p.product_variants || []).filter(v => Number(v.stock) > 0);
+      const options = variants.map(v => '<option value="' + esc(v.id) + '">' +
+        esc([v.size, v.color].filter(Boolean).join(" · ") || "Única") + ' — ' + v.stock + ' disponibles</option>').join("");
+      const category = categories.find(c => c.id === p.category_id);
+      return '<article class="product"><div class="product-photo">' +
+        (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') +
+        '<span class="product-label">' + esc(category ? category.name : "SD_SANTA FE") + '</span></div>' +
+        '<div class="product-info"><div><div class="product-name">' + esc(p.name) + '</div><div class="product-type">' +
+        esc(p.description || "Urban & Sport") + '</div></div><div class="price">' + money(p.price) + '</div></div>' +
+        '<div class="product-controls"><select id="variant-' + esc(p.id) + '" aria-label="Elegir talle y color" ' +
+        (variants.length ? "" : "disabled") + '>' + (options || '<option>Sin stock disponible</option>') + '</select>' +
+        '<input type="number" id="qty-' + esc(p.id) + '" min="1" max="99" value="1" aria-label="Cantidad">' +
+        '<button type="button" data-add="' + esc(p.id) + '" ' + (variants.length ? "" : "disabled") +
+        '>Agregar al carrito</button></div></article>';
+    }).join("");
+    grid.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => {
+      const product = products.find(p => p.id === button.dataset.add);
+      const variantId = document.getElementById("variant-" + product.id).value;
+      const variant = (product.product_variants || []).find(v => v.id === variantId);
+      const quantity = Math.max(1, Number(document.getElementById("qty-" + product.id).value || 1));
+      if (!variant || quantity > Number(variant.stock)) {
+        alert("La cantidad supera el stock disponible.");
+        return;
+      }
+      const existing = cart.find(item => item.variant.id === variant.id);
+      if (existing) {
+        if (existing.quantity + quantity > Number(variant.stock)) {
+          alert("No hay stock suficiente.");
+          return;
+        }
+        existing.quantity += quantity;
+      } else cart.push({product, variant, quantity});
+      renderCart();
+      document.getElementById("carrito").scrollIntoView({behavior:"smooth"});
+    }));
+  }
+
+  function renderCart() {
+    const holder = document.getElementById("cartItems");
+    holder.innerHTML = cart.length ? cart.map((item, index) =>
+      '<div class="cart-row"><span><strong>' + esc(item.product.name) + '</strong><br>' +
+      esc([item.variant.size, item.variant.color].filter(Boolean).join(" · ") || "Única") + ' × ' + item.quantity +
+      '</span><span>' + money(Number(item.product.price) * item.quantity) +
+      ' <button data-remove="' + index + '">Quitar</button></span></div>'
+    ).join("") : '<p class="empty-note">Todavía no agregaste prendas.</p>';
+    holder.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
+      cart.splice(Number(button.dataset.remove), 1);
+      renderCart();
+    }));
+    const total = cart.reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
+    document.getElementById("cartTotal").textContent = "Total: " + money(total);
+    const lines = cart.map(item => "• " + item.product.name + " — " +
+      [item.variant.size, item.variant.color].filter(Boolean).join(" / ") + " x " + item.quantity +
+      " — " + money(Number(item.product.price) * item.quantity));
+    const message = "Hola! Quiero consultar por este pedido de SD_SANTA_FE:\n" + lines.join("\n") +
+      "\nTotal estimado: " + money(total) + "\n¿Me confirman disponibilidad?";
+    CONTACTS.forEach((number, index) => {
+      const link = document.getElementById("waContact" + (index + 1));
+      link.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
+      link.style.opacity = cart.length ? "1" : ".45";
+      link.style.pointerEvents = cart.length ? "auto" : "none";
+    });
+  }
+
+  async function loadCatalog() {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = '<p class="empty-note">Cargando prendas...</p>';
+    try {
+      const results = await Promise.all([
+        db.from("categories").select("id,name,active").eq("active", true).order("name"),
+        db.from("products").select("id,category_id,name,description,price,image_url,active,product_variants(id,size,color,stock)").eq("active", true).order("created_at", {ascending:false})
+      ]);
+      if (results[0].error) throw results[0].error;
+      if (results[1].error) throw results[1].error;
+      categories = results[0].data || [];
+      products = results[1].data || [];
+      renderFilters();
+      renderProducts("todos");
+    } catch (error) {
+      console.error("Supabase catalog error", error);
+      grid.innerHTML = '<p class="empty-note">No pudimos cargar las prendas. Revisá la conexión o las políticas de lectura de Supabase.</p>';
+    }
+  }
+  renderCart();
+  loadCatalog();
+})();
