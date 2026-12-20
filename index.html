@@ -111,6 +111,8 @@
     .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
     .about p { margin: 0; color: #686a63; max-width: 620px; font-size: 15px; line-height: 1.9; }
     .about-mark { font-size: 11px; letter-spacing: .22em; color: #81857a; margin-top: 22px; }
+    .admin-section{border-top:1px solid var(--line)}.admin-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.admin-form{display:grid;gap:12px;max-width:720px}.admin-form label{display:grid;gap:6px;font-size:12px;color:var(--muted)}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}.admin-form h3,.admin-list-wrap h3{font-size:17px;margin:8px 0}.admin-actions,.admin-toolbar,.admin-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.admin-secondary,.admin-tab,.admin-item button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer;font-size:12px}.admin-tabs{margin:22px 0}.admin-tab.active{background:var(--dark);color:#fff}.admin-product-list{display:grid;gap:8px;margin-top:14px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px}.admin-item small{display:block;color:var(--muted)}.admin-item-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-message{font-size:12px;color:var(--muted);min-height:18px}.admin-list-wrap,.variant-manager{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.nested-form{margin-top:12px}.admin-toolbar{justify-content:space-between}.admin-toolbar p{margin:0;font-size:13px}.admin-item img{width:46px;height:56px;object-fit:cover;border-radius:6px}.admin-item-main{display:flex;align-items:center;gap:12px;min-width:0}.admin-item-main span{overflow-wrap:anywhere}#adminPanel[hidden],#adminCategoriesTab[hidden],#adminProductsTab[hidden],#adminLogin[hidden]{display:none}
+    .product-controls{display:grid;gap:8px;margin-top:12px}.product-controls select,.product-controls input{width:100%;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--ink);font:inherit;font-size:12px}.product-controls button{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:999px;padding:10px;font-size:11px;cursor:pointer}.product-controls button:disabled{opacity:.4;cursor:not-allowed}.cart-items{display:grid;gap:10px}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row button{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--muted)}.cart-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}.contact-buttons{display:flex;flex-wrap:wrap;gap:10px}
     footer { background: #e9e8e1; padding: 38px 24px; }
     .footer-inner { max-width: var(--max); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .footer-copy { color: var(--muted); font-size: 11px; }
@@ -157,6 +159,7 @@
         <a href="#productos">Productos</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#contacto">Contacto</a>
+        <a href="#administracion" id="adminNavLink">Administración</a>
       </div>
       <a class="nav-cta" href="#productos">Ver colección ↗</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
@@ -250,6 +253,57 @@
     </section>
   </main>
 
+<section class="section admin-section" id="administracion">
+  <div class="section-head"><div><div class="eyebrow">Acceso restringido</div><h2>Administración</h2></div><p class="section-note">Gestioná el catálogo y el stock de SD_SANTA FE.</p></div>
+  <div id="adminLogin" class="admin-card">
+    <p>Ingresá con tu usuario administrador.</p>
+    <form id="adminLoginForm" class="admin-form">
+      <label>Email<input type="email" id="adminEmail" autocomplete="username" required></label>
+      <label>Contraseña<input type="password" id="adminPassword" autocomplete="current-password" required></label>
+      <button class="button" type="submit">Ingresar</button>
+      <p class="admin-message" id="loginMessage" role="status"></p>
+    </form>
+  </div>
+  <div id="adminPanel" class="admin-card" hidden>
+    <div class="admin-toolbar"><p id="adminWelcome">Sesión iniciada</p><button class="admin-secondary" id="adminLogout" type="button">Cerrar sesión</button></div>
+    <div class="admin-tabs"><button type="button" class="admin-tab active" data-admin-tab="products">Productos</button><button type="button" class="admin-tab" data-admin-tab="categories">Categorías</button></div>
+    <div id="adminProductsTab">
+      <form id="productForm" class="admin-form">
+        <input type="hidden" id="editProductId">
+        <h3 id="productFormTitle">Agregar producto</h3>
+        <label>Nombre de la prenda<input id="productName" required maxlength="120"></label>
+        <label>Descripción<textarea id="productDescription" rows="2"></textarea></label>
+        <label>Precio de venta<input id="productPrice" type="number" min="0" step="0.01" required></label>
+        <label>Categoría<select id="productCategory" required></select></label>
+        <label>Imagen (URL)<input id="productImage" type="url" placeholder="https://..."></label><label>O subir una imagen desde el dispositivo<input id="productImageFile" type="file" accept="image/*"></label><small class="admin-message">Para subir archivos hay que crear el bucket público product-images en Supabase.</small>
+        <div class="admin-actions"><button class="button" type="submit">Guardar producto</button><button class="admin-secondary" type="button" id="cancelProductEdit">Limpiar</button></div>
+        <p class="admin-message" id="productMessage" role="status"></p>
+      </form>
+      <div class="admin-list-wrap"><h3>Productos cargados</h3><div id="adminProductList" class="admin-product-list"></div></div>
+      <div class="admin-form variant-manager">
+        <h3>Talles, colores y stock</h3>
+        <label>Producto<select id="variantProduct"></select></label>
+        <form id="variantForm" class="admin-form nested-form">
+          <input type="hidden" id="editVariantId">
+          <label>Talle<input id="variantSize" placeholder="Ej. M, L, XL o Único"></label>
+          <label>Color<input id="variantColor" placeholder="Ej. Negro"></label>
+          <label>Stock disponible<input id="variantStock" type="number" min="0" step="1" value="0" required></label>
+          <div class="admin-actions"><button class="button" type="submit">Guardar variante</button><button class="admin-secondary" type="button" id="cancelVariantEdit">Limpiar</button></div>
+          <p class="admin-message" id="variantMessage" role="status"></p>
+        </form>
+        <div id="variantList" class="admin-product-list"></div>
+      </div>
+    </div>
+    <div id="adminCategoriesTab" hidden>
+      <form id="categoryForm" class="admin-form">
+        <h3>Agregar categoría</h3><label>Nombre<input id="categoryName" required maxlength="80"></label>
+        <button class="button" type="submit">Agregar categoría</button><p class="admin-message" id="categoryMessage" role="status"></p>
+      </form>
+      <div id="adminCategoryList" class="admin-product-list"></div>
+    </div>
+  </div>
+</section>
+<section class="section" id="carrito"><div class="section-head"><div><div class="eyebrow">Tu selección</div><h2>Carrito</h2></div><p class="section-note">Revisá las prendas y enviá tu consulta por WhatsApp.</p></div><div id="cartItems" class="cart-items"><p class="empty-note">Todavía no agregaste prendas.</p></div><div class="cart-actions"><strong id="cartTotal">Total: $0</strong><div class="contact-buttons"><a class="button" id="waContact1" target="_blank" rel="noopener">Enviar al 342 446-2049 ↗</a><a class="button" id="waContact2" target="_blank" rel="noopener">Enviar al 342 463-2865 ↗</a></div></div></section>
   <footer id="contacto">
     <div class="footer-inner">
       <a class="brand" href="#"><strong>SD_SANTA FE</strong><span>URBAN & SPORT</span></a>
@@ -259,45 +313,7 @@
   </footer>
   <a class="whatsapp" id="whatsappFloat" href="#" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">↗</a>
 
-  <script>
-    // PERSONALIZACIÓN: reemplazá estos datos por los de tu emprendimiento.
-    const WHATSAPP_NUMBER = "5490000000000"; // Formato internacional, sin + ni espacios.
-    const INSTAGRAM_URL = "https://www.instagram.com/"; // Pegá aquí el enlace de SD_SANTA FE.
-
-    const message = "Hola! Quería consultar por la ropa de SD_SANTA FE.";
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-    document.getElementById("whatsappFloat").href = whatsappUrl;
-    document.getElementById("whatsappText").href = whatsappUrl;
-    document.getElementById("instagramLink").href = INSTAGRAM_URL;
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    document.getElementById("menuToggle").addEventListener("click", () => {
-      const links = document.getElementById("navLinks");
-      const open = links.classList.toggle("open");
-      document.getElementById("menuToggle").setAttribute("aria-expanded", open);
-    });
-    document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => {
-      document.getElementById("navLinks").classList.remove("open");
-      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
-    }));
-    document.querySelectorAll(".filter").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
-        button.classList.add("active");
-        const selected = button.dataset.filter;
-        document.querySelectorAll(".product").forEach(product => {
-          product.hidden = selected !== "todos" && product.dataset.category !== selected;
-        });
-      });
-    });
-    document.querySelectorAll(".product-buy").forEach(link => {
-      link.addEventListener("click", event => {
-        event.preventDefault();
-        const product = link.dataset.product;
-        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola! Quería consultar por: " + product + ".")}`;
-        window.open(url, "_blank", "noopener");
-      });
-    });
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="catalog.js"></script>
 </body>
 </html>
