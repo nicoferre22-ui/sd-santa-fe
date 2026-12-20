@@ -235,7 +235,18 @@
   byId("productForm").addEventListener("submit",async e=>{
     e.preventDefault();if(!isAdmin)return;
     const id=byId("editProductId").value;
-    const payload={name:byId("productName").value.trim(),description:byId("productDescription").value.trim(),price:Number(byId("productPrice").value),category_id:byId("productCategory").value||null,image_url:byId("productImage").value.trim()||null,active:true,updated_at:new Date().toISOString()};
+    let imageUrl=byId("productImage").value.trim()||null;
+    const imageFile=byId("productImageFile").files[0];
+    if(imageFile){
+      if(!imageFile.type.startsWith("image/")){adminMessage("productMessage","Seleccioná un archivo de imagen.");return;}
+      if(imageFile.size>5*1024*1024){adminMessage("productMessage","La imagen debe pesar menos de 5 MB.");return;}
+      const safeName=imageFile.name.toLowerCase().replace(/[^a-z0-9._-]/g,"-");
+      const filePath=Date.now()+"-"+safeName;
+      const {error:uploadError}=await db.storage.from("product-images").upload(filePath,imageFile,{upsert:true,contentType:imageFile.type});
+      if(uploadError){adminMessage("productMessage","No se pudo subir la imagen: "+uploadError.message+" Revisá el bucket y sus políticas.");return;}
+      imageUrl=db.storage.from("product-images").getPublicUrl(filePath).data.publicUrl;
+    }
+    const payload={name:byId("productName").value.trim(),description:byId("productDescription").value.trim(),price:Number(byId("productPrice").value),category_id:byId("productCategory").value||null,image_url:imageUrl,active:true,updated_at:new Date().toISOString()};
     const result=id?await db.from("products").update(payload).eq("id",id):await db.from("products").insert(payload);
     if(result.error){adminMessage("productMessage",result.error.message);return;}
     adminMessage("productMessage","Producto guardado correctamente.");resetProductForm();await refreshCatalogAndAdmin();
