@@ -159,7 +159,6 @@
         <a href="#productos">Productos</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#contacto">Contacto</a>
-        <a href="#administracion" id="adminNavLink">Administración</a>
       </div>
       <a class="nav-cta" href="#productos">Ver colección ↗</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
@@ -253,56 +252,6 @@
     </section>
   </main>
 
-<section class="section admin-section" id="administracion">
-  <div class="section-head"><div><div class="eyebrow">Acceso restringido</div><h2>Administración</h2></div><p class="section-note">Gestioná el catálogo y el stock de SD_SANTA FE.</p></div>
-  <div id="adminLogin" class="admin-card">
-    <p>Ingresá con tu usuario administrador.</p>
-    <form id="adminLoginForm" class="admin-form">
-      <label>Email<input type="email" id="adminEmail" autocomplete="username" required></label>
-      <label>Contraseña<input type="password" id="adminPassword" autocomplete="current-password" required></label>
-      <button class="button" type="submit">Ingresar</button>
-      <p class="admin-message" id="loginMessage" role="status"></p>
-    </form>
-  </div>
-  <div id="adminPanel" class="admin-card" hidden>
-    <div class="admin-toolbar"><p id="adminWelcome">Sesión iniciada</p><button class="admin-secondary" id="adminLogout" type="button">Cerrar sesión</button></div>
-    <div class="admin-tabs"><button type="button" class="admin-tab active" data-admin-tab="products">Productos</button><button type="button" class="admin-tab" data-admin-tab="categories">Categorías</button></div>
-    <div id="adminProductsTab">
-      <form id="productForm" class="admin-form">
-        <input type="hidden" id="editProductId">
-        <h3 id="productFormTitle">Agregar producto</h3>
-        <label>Nombre de la prenda<input id="productName" required maxlength="120"></label>
-        <label>Descripción<textarea id="productDescription" rows="2"></textarea></label>
-        <label>Precio de venta<input id="productPrice" type="number" min="0" step="0.01" required></label>
-        <label>Categoría<select id="productCategory" required></select></label>
-        <label>Imagen (URL)<input id="productImage" type="url" placeholder="https://..."></label><label>O subir una imagen desde el dispositivo<input id="productImageFile" type="file" accept="image/*"></label><small class="admin-message">Para subir archivos hay que crear el bucket público product-images en Supabase.</small>
-        <div class="admin-actions"><button class="button" type="submit">Guardar producto</button><button class="admin-secondary" type="button" id="cancelProductEdit">Limpiar</button></div>
-        <p class="admin-message" id="productMessage" role="status"></p>
-      </form>
-      <div class="admin-list-wrap"><h3>Productos cargados</h3><div id="adminProductList" class="admin-product-list"></div></div>
-      <div class="admin-form variant-manager">
-        <h3>Talles, colores y stock</h3>
-        <label>Producto<select id="variantProduct"></select></label>
-        <form id="variantForm" class="admin-form nested-form">
-          <input type="hidden" id="editVariantId">
-          <label>Talle<input id="variantSize" placeholder="Ej. M, L, XL o Único"></label>
-          <label>Color<input id="variantColor" placeholder="Ej. Negro"></label>
-          <label>Stock disponible<input id="variantStock" type="number" min="0" step="1" value="0" required></label>
-          <div class="admin-actions"><button class="button" type="submit">Guardar variante</button><button class="admin-secondary" type="button" id="cancelVariantEdit">Limpiar</button></div>
-          <p class="admin-message" id="variantMessage" role="status"></p>
-        </form>
-        <div id="variantList" class="admin-product-list"></div>
-      </div>
-    </div>
-    <div id="adminCategoriesTab" hidden>
-      <form id="categoryForm" class="admin-form">
-        <h3>Agregar categoría</h3><label>Nombre<input id="categoryName" required maxlength="80"></label>
-        <button class="button" type="submit">Agregar categoría</button><p class="admin-message" id="categoryMessage" role="status"></p>
-      </form>
-      <div id="adminCategoryList" class="admin-product-list"></div>
-    </div>
-  </div>
-</section>
 <section class="section" id="carrito"><div class="section-head"><div><div class="eyebrow">Tu selección</div><h2>Carrito</h2></div><p class="section-note">Revisá las prendas y enviá tu consulta por WhatsApp.</p></div><div id="cartItems" class="cart-items"><p class="empty-note">Todavía no agregaste prendas.</p></div><div class="cart-actions"><strong id="cartTotal">Total: $0</strong><div class="contact-buttons"><a class="button" id="waContact1" target="_blank" rel="noopener">Enviar al 342 446-2049 ↗</a><a class="button" id="waContact2" target="_blank" rel="noopener">Enviar al 342 463-2865 ↗</a></div></div></section>
   <footer id="contacto">
     <div class="footer-inner">
