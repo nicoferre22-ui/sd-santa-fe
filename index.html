@@ -111,7 +111,7 @@
     .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
     .about p { margin: 0; color: #686a63; max-width: 620px; font-size: 15px; line-height: 1.9; }
     .about-mark { font-size: 11px; letter-spacing: .22em; color: #81857a; margin-top: 22px; }
-    footer { background: #e9e8e1; padding: 38px 24px; }
+    .product-controls{display:grid;gap:8px;margin-top:12px}.product-controls select,.product-controls input{width:100%;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--ink);font:inherit;font-size:12px}.product-controls button{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:999px;padding:10px;font-size:11px;cursor:pointer}.product-controls button:disabled{opacity:.4;cursor:not-allowed}.cart-items{display:grid;gap:10px}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row button{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--muted)}.cart-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}.contact-buttons{display:flex;flex-wrap:wrap;gap:10px}\n    footer { background: #e9e8e1; padding: 38px 24px; }
     .footer-inner { max-width: var(--max); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .footer-copy { color: var(--muted); font-size: 11px; }
     .social { display: flex; gap: 18px; font-size: 12px; }
@@ -250,7 +250,7 @@
     </section>
   </main>
 
-  <footer id="contacto">
+<section class="section" id="carrito"><div class="section-head"><div><div class="eyebrow">Tu selección</div><h2>Carrito</h2></div><p class="section-note">Revisá las prendas y enviá tu consulta por WhatsApp.</p></div><div id="cartItems" class="cart-items"><p class="empty-note">Todavía no agregaste prendas.</p></div><div class="cart-actions"><strong id="cartTotal">Total: $0</strong><div class="contact-buttons"><a class="button" id="waContact1" target="_blank" rel="noopener">Enviar al 342 446-2049 ↗</a><a class="button" id="waContact2" target="_blank" rel="noopener">Enviar al 342 463-2865 ↗</a></div></div></section>\n  <footer id="contacto">
     <div class="footer-inner">
       <a class="brand" href="#"><strong>SD_SANTA FE</strong><span>URBAN & SPORT</span></a>
       <div class="footer-copy">Santa Fe, Argentina · © <span id="year"></span> SD_SANTA FE</div>
@@ -299,5 +299,5 @@
       });
     });
   </script>
-</body>
+  <script src="catalog.js"></script>\n</body>
 </html>
