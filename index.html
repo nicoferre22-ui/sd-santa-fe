@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f4f0">
+  <meta name="description" content="SD_SANTA FE Urban & Sport. Indumentaria urbana y deportiva para todos los días.">
+  <title>SD_SANTA FE | Urban & Sport</title>
+  <style>
+    :root {
+      --ink: #20211f;
+      --muted: #777872;
+      --paper: #f5f4f0;
+      --white: #fff;
+      --line: #e5e3dc;
+      --accent: #a7b09a;
+      --dark: #262923;
+      --radius: 18px;
+      --max: 1180px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .announcement {
+      padding: 9px 16px; text-align: center; background: var(--dark); color: #f5f4f0;
+      font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(245,244,240,.94);
+      backdrop-filter: blur(14px); border-bottom: 1px solid rgba(32,33,31,.08);
+    }
+    .nav {
+      max-width: var(--max); margin: auto; min-height: 76px; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { display: flex; flex-direction: column; line-height: 1; min-width: max-content; }
+    .brand strong { font-size: 20px; letter-spacing: .12em; font-weight: 850; }
+    .brand span { margin-top: 7px; font-size: 9px; letter-spacing: .34em; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; color: #555750; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta, .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 1px solid var(--ink); background: var(--ink); color: white; padding: 12px 19px;
+      border-radius: 999px; font-size: 12px; letter-spacing: .04em; transition: .2s ease;
+    }
+    .nav-cta:hover, .button:hover { background: transparent; color: var(--ink); }
+    .menu-toggle { display: none; border: 0; background: none; font-size: 25px; color: var(--ink); }
+    .hero {
+      max-width: var(--max); margin: 0 auto; padding: 52px 24px 64px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: center;
+    }
+    .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .2em; font-size: 10px; font-weight: 700; }
+    h1 { margin: 18px 0 18px; max-width: 560px; font-size: clamp(42px, 6vw, 76px); line-height: .99; letter-spacing: -.065em; font-weight: 760; }
+    h1 em { font-style: normal; color: #7d8772; }
+    .hero-copy { max-width: 420px; color: #686a63; font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 18px; margin-top: 28px; flex-wrap: wrap; }
+    .text-link { font-size: 12px; border-bottom: 1px solid #9b9d95; padding-bottom: 4px; }
+    .hero-visual { min-height: 490px; position: relative; border-radius: 5px; overflow: hidden; background: #d9d9d1; }
+    .hero-visual img { width: 100%; height: 100%; min-height: 490px; object-fit: cover; display: block; filter: saturate(.72); }
+    .hero-tag {
+      position: absolute; bottom: 20px; left: 20px; background: rgba(245,244,240,.92);
+      padding: 13px 16px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase;
+    }
+    .section { max-width: var(--max); margin: auto; padding: 58px 24px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+    h2 { font-size: clamp(27px, 3.5vw, 40px); line-height: 1.08; letter-spacing: -.045em; margin: 9px 0 0; }
+    .section-note { color: var(--muted); font-size: 13px; max-width: 280px; }
+    .categories { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .category { position: relative; overflow: hidden; min-height: 210px; background: #deded7; }
+    .category img { width: 100%; height: 100%; min-height: 210px; object-fit: cover; display: block; transition: transform .5s; filter: saturate(.68); }
+    .category:hover img { transform: scale(1.04); }
+    .category::after { content:""; position:absolute; inset:0; background: linear-gradient(0deg,rgba(0,0,0,.48),transparent 65%); }
+    .category span { position: absolute; z-index: 1; left: 17px; bottom: 16px; color: white; font-size: 17px; font-weight: 650; letter-spacing: -.02em; }
+    .products-wrap { background: #eeede7; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 22px; }
+    .filter {
+      border: 1px solid #d6d5ce; background: transparent; border-radius: 999px; padding: 8px 14px;
+      color: #62645d; font-size: 11px; cursor: pointer;
+    }
+    .filter.active, .filter:hover { background: var(--dark); color: white; border-color: var(--dark); }
+    .products { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product { min-width: 0; }
+    .product-photo { position: relative; overflow: hidden; background: #e0dfd8; aspect-ratio: 4 / 5; }
+    .product-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .45s; filter: saturate(.72); }
+    .product:hover .product-photo img { transform: scale(1.035); }
+    .product-label { position: absolute; top: 12px; left: 12px; background: rgba(245,244,240,.92); padding: 6px 9px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+    .product-info { display: flex; justify-content: space-between; gap: 8px; padding: 12px 1px 0; align-items: start; }
+    .product-name { font-size: 13px; font-weight: 650; }
+    .product-type { color: var(--muted); font-size: 11px; margin-top: 3px; }
+    .price { font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .product-buy { display: inline-block; margin-top: 11px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid #a5a69e; padding-bottom: 3px; }
+    .empty-note { color: var(--muted); font-size: 12px; margin-top: 16px; }
+    .promo {
+      background: var(--dark); color: #f5f4f0; display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; overflow: hidden;
+    }
+    .promo-copy { padding: 54px clamp(24px, 6vw, 72px); }
+    .promo .eyebrow { color: #b9c0af; }
+    .promo h2 { font-size: clamp(32px, 4.5vw, 53px); max-width: 480px; }
+    .promo p { color: #c3c5bd; font-size: 13px; max-width: 390px; line-height: 1.8; }
+    .promo .button { background: #f5f4f0; color: var(--dark); border-color: #f5f4f0; margin-top: 12px; }
+    .promo .button:hover { background: transparent; color: white; }
+    .promo-image { height: 100%; min-height: 330px; }
+    .promo-image img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(25%) saturate(.65); }
+    .about { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .about p { margin: 0; color: #686a63; max-width: 620px; font-size: 15px; line-height: 1.9; }
+    .about-mark { font-size: 11px; letter-spacing: .22em; color: #81857a; margin-top: 22px; }
+    footer { background: #e9e8e1; padding: 38px 24px; }
+    .footer-inner { max-width: var(--max); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .footer-copy { color: var(--muted); font-size: 11px; }
+    .social { display: flex; gap: 18px; font-size: 12px; }
+    .whatsapp {
+      position: fixed; z-index: 30; right: 22px; bottom: 22px; width: 54px; height: 54px;
+      display: grid; place-items: center; border-radius: 50%; color: white; background: #344d3a;
+      box-shadow: 0 8px 24px rgba(0,0,0,.16); font-size: 21px; font-weight: 700;
+    }
+    @media (max-width: 800px) {
+      .nav { min-height: 68px; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px 24px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .menu-toggle { display: block; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 38px; gap: 28px; }
+      .hero-visual, .hero-visual img { min-height: 360px; }
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+      .promo { grid-template-columns: 1fr; }
+      .promo-image { min-height: 260px; max-height: 330px; }
+      .about { grid-template-columns: 1fr; gap: 18px; }
+    }
+    @media (max-width: 420px) {
+      .section { padding: 43px 17px; }
+      .hero { padding-left: 17px; padding-right: 17px; }
+      .hero-visual, .hero-visual img { min-height: 300px; }
+      .section-head { align-items: start; flex-direction: column; }
+      .category, .category img { min-height: 165px; }
+      .product-name, .price { font-size: 12px; }
+      .announcement { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Urban & Sport · Santa Fe · Nuevos ingresos</div>
+  <header>
+    <nav class="nav" aria-label="Navegación principal">
+      <a class="brand" href="#" aria-label="SD Santa Fe inicio">
+        <strong>SD_SANTA FE</strong><span>URBAN & SPORT</span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#coleccion">Colección</a>
+        <a href="#productos">Productos</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+      <a class="nav-cta" href="#productos">Ver colección ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Indumentaria · Santa Fe</div>
+        <h1>Simple en esencia.<br><em>Urbano en actitud.</em></h1>
+        <p class="hero-copy">Prendas para todos los días. Un estilo cómodo, versátil y sin vueltas, entre lo urbano y lo deportivo.</p>
+        <div class="hero-actions">
+          <a class="button" href="#productos">Descubrir prendas <span>↗</span></a>
+          <a class="text-link" href="#nosotros">Conocé SD_SANTA FE</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85" alt="Ropa urbana en tonos neutros">
+        <div class="hero-tag">Básicos que van con vos</div>
+      </div>
+    </section>
+
+    <section class="section" id="coleccion">
+      <div class="section-head">
+        <div><div class="eyebrow">Encontrá tu estilo</div><h2>La colección</h2></div>
+        <p class="section-note">Comodidad y estilo en prendas fáciles de combinar.</p>
+      </div>
+      <div class="categories">
+        <a class="category" href="#productos"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Remeras"><span>Remeras</span></a>
+        <a class="category" href="#productos"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" alt="Buzos"><span>Buzos</span></a>
+        <a class="category" href="#productos"><img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80" alt="Bermudas"><span>Bermudas</span></a>
+        <a class="category" href="#productos"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Camperas"><span>Camperas</span></a>
+      </div>
+    </section>
+
+    <div class="products-wrap" id="productos">
+      <section class="section">
+        <div class="section-head">
+          <div><div class="eyebrow">Lo que estabas buscando</div><h2>Destacados</h2></div>
+          <p class="section-note">Estos son productos de muestra. Después cargamos tus fotos, talles, colores y precios reales.</p>
+        </div>
+        <div class="filters" aria-label="Filtrar productos">
+          <button class="filter active" data-filter="todos">Todos</button>
+          <button class="filter" data-filter="remeras">Remeras</button>
+          <button class="filter" data-filter="buzos">Buzos</button>
+          <button class="filter" data-filter="bermudas">Bermudas</button>
+          <button class="filter" data-filter="camperas">Camperas</button>
+        </div>
+        <div class="products" id="productGrid">
+          <article class="product" data-category="remeras">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" alt="Remera básica"><span class="product-label">Básico</span></div>
+            <div class="product-info"><div><div class="product-name">Remera básica</div><div class="product-type">Urbana · Varios colores</div></div><div class="price">Consultar</div></div>
+            <a class="product-buy" href="#contacto" data-product="Remera básica">Consultar producto ↗</a>
+          </article>
+          <article class="product" data-category="buzos">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" alt="Buzo urbano"><span class="product-label">Urban</span></div>
+            <div class="product-info"><div><div class="product-name">Buzo urbano</div><div class="product-type">Cómodo · Esencial</div></div><div class="price">Consultar</div></div>
+            <a class="product-buy" href="#contacto" data-product="Buzo urbano">Consultar producto ↗</a>
+          </article>
+          <article class="product" data-category="bermudas">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80" alt="Bermuda sport"><span class="product-label">Sport</span></div>
+            <div class="product-info"><div><div class="product-name">Bermuda sport</div><div class="product-type">Para todos los días</div></div><div class="price">Consultar</div></div>
+            <a class="product-buy" href="#contacto" data-product="Bermuda sport">Consultar producto ↗</a>
+          </article>
+          <article class="product" data-category="camperas">
+            <div class="product-photo"><img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Campera urbana"><span class="product-label">Temporada</span></div>
+            <div class="product-info"><div><div class="product-name">Campera urbana</div><div class="product-type">Estilo versátil</div></div><div class="price">Consultar</div></div>
+            <a class="product-buy" href="#contacto" data-product="Campera urbana">Consultar producto ↗</a>
+          </article>
+        </div>
+        <p class="empty-note">Los productos, imágenes y precios de esta primera versión son ilustrativos.</p>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="promo">
+        <div class="promo-copy">
+          <div class="eyebrow">Elegí tus favoritos</div>
+          <h2>Renová tus básicos.</h2>
+          <p>Descubrí los ingresos y promociones de SD_SANTA FE. Escribinos y te ayudamos a encontrar tu talle.</p>
+          <a class="button" href="#contacto">Consultar por WhatsApp ↗</a>
+        </div>
+        <div class="promo-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Estilo urbano y casual"></div>
+      </div>
+    </section>
+
+    <section class="section about" id="nosotros">
+      <div><div class="eyebrow">SD_SANTA FE</div><h2>Urbano.<br>Sport.<br>Esencial.</h2><div class="about-mark">INDUMENTARIA PARA TODOS LOS DÍAS</div></div>
+      <p>En SD_SANTA FE buscamos prendas que acompañen tu ritmo: cómodas, versátiles y con un estilo simple. Una propuesta de indumentaria urbana y deportiva para combinar a tu manera.</p>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="footer-inner">
+      <a class="brand" href="#"><strong>SD_SANTA FE</strong><span>URBAN & SPORT</span></a>
+      <div class="footer-copy">Santa Fe, Argentina · © <span id="year"></span> SD_SANTA FE</div>
+      <div class="social"><a id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a id="whatsappText" href="#">WhatsApp ↗</a></div>
+    </div>
+  </footer>
+  <a class="whatsapp" id="whatsappFloat" href="#" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">↗</a>
+
+  <script>
+    // PERSONALIZACIÓN: reemplazá estos datos por los de tu emprendimiento.
+    const WHATSAPP_NUMBER = "5490000000000"; // Formato internacional, sin + ni espacios.
+    const INSTAGRAM_URL = "https://www.instagram.com/"; // Pegá aquí el enlace de SD_SANTA FE.
+
+    const message = "Hola! Quería consultar por la ropa de SD_SANTA FE.";
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    document.getElementById("whatsappFloat").href = whatsappUrl;
+    document.getElementById("whatsappText").href = whatsappUrl;
+    document.getElementById("instagramLink").href = INSTAGRAM_URL;
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      const links = document.getElementById("navLinks");
+      const open = links.classList.toggle("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", open);
+    });
+    document.querySelectorAll("#navLinks a").forEach(link => link.addEventListener("click", () => {
+      document.getElementById("navLinks").classList.remove("open");
+      document.getElementById("menuToggle").setAttribute("aria-expanded", "false");
+    }));
+    document.querySelectorAll(".filter").forEach(button => {
+      button.addEventListener("click", () => {
+        document.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        const selected = button.dataset.filter;
+        document.querySelectorAll(".product").forEach(product => {
+          product.hidden = selected !== "todos" && product.dataset.category !== selected;
+        });
+      });
+    });
+    document.querySelectorAll(".product-buy").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        const product = link.dataset.product;
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hola! Quería consultar por: " + product + ".")}`;
+        window.open(url, "_blank", "noopener");
+      });
+    });
+  </script>
+</body>
+</html>
