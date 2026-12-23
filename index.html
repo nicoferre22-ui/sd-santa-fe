@@ -48,6 +48,30 @@
     .catalog-search:before { content:"⌕"; position:absolute; left:17px; top:7px; font-size:25px; color:var(--muted); }
     .cart-toast { position:fixed; z-index:40; left:50%; bottom:24px; transform:translate(-50%,16px); padding:12px 18px; border-radius:999px; background:var(--dark); color:white; font-size:13px; box-shadow:0 8px 28px rgba(0,0,0,.18); opacity:0; pointer-events:none; transition:.22s ease; }
     .cart-toast.show { opacity:1; transform:translate(-50%,0); }
+    .detail-overlay { position:fixed; inset:0; z-index:60; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(20,21,19,.62); }
+    .detail-overlay.open { display:flex; }
+    .detail-dialog { position:relative; width:min(900px,100%); max-height:min(90vh,820px); overflow:auto; display:grid; grid-template-columns:1fr 1fr; background:var(--paper); border-radius:18px; box-shadow:0 24px 80px rgba(0,0,0,.25); }
+    .detail-image { background:#e5e3dc; min-height:420px; }
+    .detail-image img { width:100%; height:100%; min-height:420px; object-fit:contain; display:block; }
+    .detail-content { padding:42px 34px; align-self:center; }
+    .detail-close { position:absolute; top:12px; right:12px; z-index:2; width:40px; height:40px; border:0; border-radius:50%; background:#fff; color:var(--ink); font-size:24px; cursor:pointer; }
+    .detail-category { color:var(--muted); font-size:10px; text-transform:uppercase; letter-spacing:.16em; }
+    .detail-title { margin:10px 0; font-size:clamp(25px,4vw,36px); line-height:1.1; }
+    .detail-description { color:#66685f; font-size:14px; line-height:1.8; white-space:pre-line; }
+    .detail-price { margin:18px 0; font-size:23px; font-weight:750; }
+    .detail-fields { display:grid; gap:12px; margin-top:18px; }
+    .detail-fields label { display:grid; gap:6px; color:var(--muted); font-size:12px; }
+    .detail-fields select,.detail-fields input { width:100%; min-height:48px; padding:10px 12px; border:1px solid var(--line); border-radius:9px; background:#fff; color:var(--ink); font:inherit; font-size:14px; }
+    .detail-add { width:100%; min-height:50px; margin-top:14px; cursor:pointer; }
+    .product-detail-link { display:inline-flex; margin-top:10px; padding:8px 0; border:0; background:none; color:var(--ink); text-decoration:underline; font-size:11px; cursor:pointer; }
+    @media (max-width:650px) {
+      .detail-overlay { padding:0; align-items:stretch; }
+      .detail-dialog { width:100%; max-height:100dvh; height:100%; border-radius:0; grid-template-columns:1fr; grid-template-rows:minmax(240px,42dvh) 1fr; }
+      .detail-image,.detail-image img { min-height:0; height:100%; }
+      .detail-content { padding:24px 20px 32px; overflow:auto; }
+      .detail-close { position:fixed; top:12px; right:12px; }
+      .detail-title { font-size:27px; }
+    }
     .brand strong { font-size: 20px; letter-spacing: .12em; font-weight: 850; }
     .brand span { margin-top: 7px; font-size: 9px; letter-spacing: .34em; color: var(--muted); }
     .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; color: #555750; }
@@ -263,6 +287,13 @@
       <div class="social"><a id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a id="whatsappText" href="#">WhatsApp ↗</a></div>
     </div>
   </footer>
+  <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+    <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button class="detail-close" id="detailClose" type="button" aria-label="Cerrar">×</button>
+      <div class="detail-image" id="detailImage"></div>
+      <div class="detail-content" id="detailContent"></div>
+    </section>
+  </div>
   <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
   <a class="whatsapp" id="whatsappFloat" href="#" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">↗</a>
 
