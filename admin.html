@@ -42,10 +42,10 @@
     </div>
     <div id="adminCategoriesTab" hidden>
       <form id="categoryForm" class="admin-form">
-        <h3>Agregar categoría</h3><label>Nombre<input id="categoryName" required maxlength="80"></label>
-        <button class="button" type="submit">Agregar categoría</button><p class="admin-message" id="categoryMessage" role="status"></p>
+        <h3 id="categoryFormTitle">Agregar sección</h3><input type="hidden" id="editCategoryId"><label>Nombre<input id="categoryName" required maxlength="80"></label><label>Imagen de sección (URL)<input id="categoryImage" type="url" placeholder="https://..."></label>
+        <button class="button" type="submit">Guardar sección</button><p class="admin-message" id="categoryMessage" role="status"></p>
       </form>
-      <div id="adminCategoryList" class="admin-product-list"></div>
+      <p class="admin-message">Editá el nombre y la imagen, o desactivá una sección para ocultarla del catálogo.</p><div id="adminCategoryList" class="admin-product-list"></div>
     </div>
   </div>
 </section>
