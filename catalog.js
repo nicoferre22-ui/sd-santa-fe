@@ -58,12 +58,18 @@
         '<span class="product-label">' + esc(category ? category.name : "SD_SANTA FE") + '</span></div>' +
         '<div class="product-info"><div><div class="product-name">' + esc(p.name) + '</div><div class="product-type">' +
         esc(p.description || "Urban & Sport") + '</div><div class="product-type">' + (availableStock ? availableStock + " disponibles" : "Sin stock") + '</div></div><div class="price">' + money(p.price) + '</div></div>' +
+        '<button type="button" class="product-detail-link" data-detail="' + esc(p.id) + '">Ver detalles de la prenda</button>' +
         '<div class="product-controls"><select id="variant-' + esc(p.id) + '" aria-label="Elegir talle y color" ' +
         (variants.length ? "" : "disabled") + '>' + (options || '<option>Sin stock disponible</option>') + '</select>' +
         '<input type="number" id="qty-' + esc(p.id) + '" min="1" max="99" value="1" aria-label="Cantidad">' +
         '<button type="button" data-add="' + esc(p.id) + '" ' + (variants.length ? "" : "disabled") +
         '>Agregar al carrito</button></div></article>';
     }).join("");
+    grid.querySelectorAll("[data-detail]").forEach(button => button.addEventListener("click", () => openProductDetail(button.dataset.detail)));
+    grid.querySelectorAll(".product-photo").forEach(photo => photo.addEventListener("click", () => {
+      const id = photo.closest(".product").querySelector("[data-detail]")?.dataset.detail;
+      if (id) openProductDetail(id);
+    }));
     grid.querySelectorAll("[data-add]").forEach(button => button.addEventListener("click", () => {
       const product = products.find(p => p.id === button.dataset.add);
       const variantId = document.getElementById("variant-" + product.id).value;
@@ -89,6 +95,60 @@
       toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }));
   }
+
+  function openProductDetail(productId) {
+    const product = products.find(item => item.id === productId);
+    if (!product) return;
+    const variants = (product.product_variants || []).filter(v => Number(v.stock) > 0);
+    const category = categories.find(c => c.id === product.category_id);
+    document.getElementById("detailImage").innerHTML = product.image_url
+      ? '<img src="' + esc(product.image_url) + '" alt="' + esc(product.name) + '">'
+      : '<div style="height:100%;display:grid;place-items:center;color:#777">Sin fotografía</div>';
+    document.getElementById("detailContent").innerHTML =
+      '<div class="detail-category">' + esc(category ? category.name : "SD_SANTA_FE") + '</div>' +
+      '<h2 class="detail-title" id="detailTitle">' + esc(product.name) + '</h2>' +
+      '<div class="detail-price">' + money(product.price) + '</div>' +
+      '<p class="detail-description">' + esc(product.description || "Consultanos para conocer más detalles de esta prenda.") + '</p>' +
+      '<div class="detail-fields"><label>Talle y color<select id="detailVariant" ' + (variants.length ? "" : "disabled") + '>' +
+      (variants.length ? variants.map(v => '<option value="' + esc(v.id) + '">' + esc([v.size,v.color].filter(Boolean).join(" · ") || "Única") + ' — ' + v.stock + ' disponibles</option>').join("") : '<option>Sin stock disponible</option>') +
+      '</select></label><label>Cantidad<input id="detailQuantity" type="number" min="1" max="99" value="1" ' + (variants.length ? "" : "disabled") + '></label></div>' +
+      '<button class="button detail-add" id="detailAdd" type="button" ' + (variants.length ? "" : "disabled") + '>Agregar al carrito</button>';
+    document.getElementById("detailAdd").addEventListener("click", () => {
+      const variant = variants.find(v => v.id === document.getElementById("detailVariant").value);
+      const quantity = Math.max(1, Number(document.getElementById("detailQuantity").value || 1));
+      if (!variant || quantity > Number(variant.stock)) { alert("La cantidad supera el stock disponible."); return; }
+      const existing = cart.find(item => item.variant.id === variant.id);
+      if (existing) {
+        if (existing.quantity + quantity > Number(variant.stock)) { alert("No hay stock suficiente."); return; }
+        existing.quantity += quantity;
+      } else cart.push({product,variant,quantity});
+      renderCart();
+      closeProductDetail();
+      const toast = document.getElementById("cartToast");
+      toast.textContent = "Prenda agregada al carrito";
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    });
+    const overlay = document.getElementById("detailOverlay");
+    overlay.classList.add("open");
+    overlay.setAttribute("aria-hidden","false");
+    document.body.style.overflow = "hidden";
+    document.getElementById("detailClose").focus();
+  }
+  function closeProductDetail() {
+    const overlay = document.getElementById("detailOverlay");
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("detailClose").addEventListener("click", closeProductDetail);
+  document.getElementById("detailOverlay").addEventListener("click", event => {
+    if (event.target.id === "detailOverlay") closeProductDetail();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeProductDetail();
+  });
 
   function renderCart() {
     const holder = document.getElementById("cartItems");
