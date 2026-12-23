@@ -14,6 +14,15 @@
   const esc = v => String(v == null ? "" : v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 
   document.getElementById("instagramLink").href = "https://www.instagram.com/sd_santafe/";
+  const whoToggle = document.getElementById("whoWeAreToggle");
+  const whoPanel = document.getElementById("heroAboutPanel");
+  whoToggle.addEventListener("click", () => {
+    const opening = !whoPanel.classList.contains("open");
+    whoPanel.classList.toggle("open", opening);
+    whoToggle.setAttribute("aria-expanded", String(opening));
+    whoPanel.setAttribute("aria-hidden", String(!opening));
+    whoToggle.textContent = opening ? "Cerrar" : "Quiénes somos";
+  });
   const cartOverlay=document.getElementById("cartOverlay");
   function openCart(){cartOverlay.classList.add("open");cartOverlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
   function closeCart(){cartOverlay.classList.remove("open");cartOverlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
