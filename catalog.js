@@ -17,22 +17,27 @@
   const whoToggle = document.getElementById("whoWeAreToggle");
   const whoPanel = document.getElementById("heroAboutPanel");
   const heroImage = document.getElementById("heroImage");
+  const introText = document.getElementById("heroIntro");
+  const heroTag = document.getElementById("heroTag");
   const heroDefaultImage = "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85";
-  const heroAboutImage = "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85";
+  const heroAboutImage = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Puente_colgante_Santa_Fe_1_atardecer.jpg/1280px-Puente_colgante_Santa_Fe_1_atardecer.jpg";
   let aboutMode = false;
   whoToggle.addEventListener("click", () => {
     aboutMode = !aboutMode;
     const opening = aboutMode;
     whoPanel.classList.toggle("open", opening);
+    introText.style.display = opening ? "none" : "block";
     whoToggle.setAttribute("aria-expanded", String(opening));
     whoPanel.setAttribute("aria-hidden", String(!opening));
     whoToggle.textContent = opening ? "Volver" : "Quiénes somos";
+    heroTag.textContent = opening ? "Puente Colgante · Santa Fe" : "Básicos que van con vos";
     heroImage.classList.add("image-fade");
     window.setTimeout(() => {
-      heroImage.src = opening ? heroAboutImage : heroDefaultImage;
-      heroImage.alt = opening ? "Estilo urbano y deportivo de SD Santa Fe" : "Ropa urbana en tonos neutros";
       heroImage.onload = () => heroImage.classList.remove("image-fade");
-      window.setTimeout(() => heroImage.classList.remove("image-fade"), 650);
+      heroImage.onerror = () => heroImage.classList.remove("image-fade");
+      heroImage.src = opening ? heroAboutImage : heroDefaultImage;
+      heroImage.alt = opening ? "Puente Colgante de Santa Fe al atardecer. Fotografía de TitiNicola, CC BY-SA 4.0." : "Ropa urbana en tonos neutros";
+      window.setTimeout(() => heroImage.classList.remove("image-fade"), 1100);
     }, 300);
   });
   const cartOverlay=document.getElementById("cartOverlay");
