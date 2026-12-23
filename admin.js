@@ -41,7 +41,7 @@
   async function loadAdminData() {
     if (!isAdmin) return;
     const [cats, prods] = await Promise.all([
-      db.from("categories").select("id,name,active").order("name"),
+      db.from("categories").select("id,name,active,image_url").order("name"),
       db.from("products").select("id,category_id,name,description,price,image_url,active,product_variants(id,size,color,stock,sku)").order("created_at",{ascending:false})
     ]);
     if (cats.error || prods.error) {
@@ -74,7 +74,8 @@
       await refreshCatalogAndAdmin();
     }));
     renderAdminVariants();
-    byId("adminCategoryList").innerHTML=categories.map(c=>'<div class="admin-item"><span>'+esc(c.name)+' <small>'+(c.active?'Activa':'Oculta')+'</small></span><button type="button" data-toggle-category="'+esc(c.id)+'">'+(c.active?'Ocultar':'Activar')+'</button></div>').join("");
+    byId("adminCategoryList").innerHTML=categories.map(c=>'<div class="admin-item"><span><strong>'+esc(c.name)+'</strong><small>'+(c.active?'Visible':'Oculta')+'</small></span><div class="admin-item-actions"><button type="button" data-edit-category="'+esc(c.id)+'">Editar</button><button type="button" data-toggle-category="'+esc(c.id)+'">'+(c.active?'Ocultar':'Mostrar')+'</button></div></div>').join("");
+    byId("adminCategoryList").querySelectorAll("[data-edit-category]").forEach(b=>b.addEventListener("click",()=>{const c=categories.find(x=>x.id===b.dataset.editCategory);byId("editCategoryId").value=c.id;byId("categoryName").value=c.name;byId("categoryImage").value=c.image_url||"";byId("categoryFormTitle").textContent="Editar sección";byId("categoryForm").scrollIntoView({behavior:"smooth"});}));
     byId("adminCategoryList").querySelectorAll("[data-toggle-category]").forEach(b=>b.addEventListener("click",async()=>{
       const c=categories.find(x=>x.id===b.dataset.toggleCategory);
       const {error}=await db.from("categories").update({active:!c.active}).eq("id",c.id);
@@ -141,9 +142,11 @@
   byId("cancelVariantEdit").addEventListener("click",resetVariantForm);
   byId("categoryForm").addEventListener("submit",async e=>{
     e.preventDefault();if(!isAdmin)return;
-    const {error}=await db.from("categories").insert({name:byId("categoryName").value.trim(),active:true});
-    if(error){adminMessage("categoryMessage",error.message);return;}
-    byId("categoryForm").reset();adminMessage("categoryMessage","Categoría agregada.");await loadAdminData();
+    const id=byId("editCategoryId").value;
+    const payload={name:byId("categoryName").value.trim(),image_url:byId("categoryImage").value.trim()||null,active:true};
+    const result=id?await db.from("categories").update(payload).eq("id",id):await db.from("categories").insert(payload);
+    if(result.error){adminMessage("categoryMessage",result.error.message);return;}
+    byId("categoryForm").reset();byId("editCategoryId").value="";byId("categoryFormTitle").textContent="Agregar sección";adminMessage("categoryMessage","Sección guardada.");await loadAdminData();
   });
   document.querySelectorAll("[data-admin-tab]").forEach(button=>button.addEventListener("click",()=>{
     document.querySelectorAll("[data-admin-tab]").forEach(b=>b.classList.toggle("active",b===button));
