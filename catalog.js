@@ -14,6 +14,13 @@
   const esc = v => String(v == null ? "" : v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 
   document.getElementById("instagramLink").href = "https://www.instagram.com/sd_santafe/";
+  const cartOverlay=document.getElementById("cartOverlay");
+  function openCart(){cartOverlay.classList.add("open");cartOverlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
+  function closeCart(){cartOverlay.classList.remove("open");cartOverlay.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+  document.getElementById("cartOpen").addEventListener("click",openCart);
+  document.getElementById("cartClose").addEventListener("click",closeCart);
+  cartOverlay.addEventListener("click",e=>{if(e.target===cartOverlay)closeCart();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cartOverlay.classList.contains("open"))closeCart();});
   document.getElementById("year").textContent = new Date().getFullYear();
   document.getElementById("whatsappFloat").href = "https://wa.me/" + CONTACTS[0];
   document.getElementById("whatsappText").href = "https://wa.me/" + CONTACTS[0];
@@ -154,9 +161,8 @@
     const holder = document.getElementById("cartItems");
     holder.innerHTML = cart.length ? cart.map((item, index) =>
       '<div class="cart-row"><span><strong>' + esc(item.product.name) + '</strong><br>' +
-      esc([item.variant.size, item.variant.color].filter(Boolean).join(" · ") || "Única") + ' × ' + item.quantity +
-      '</span><span>' + money(Number(item.product.price) * item.quantity) +
-      ' <button data-remove="' + index + '">Quitar</button></span></div>'
+      esc([item.variant.size, item.variant.color].filter(Boolean).join(" · ") || "Única") + '<br>Cantidad: ' + item.quantity +
+      '<br><button data-remove="' + index + '">Quitar</button></span><strong>' + money(Number(item.product.price) * item.quantity) + '</strong></div>'
     ).join("") : '<p class="empty-note">Todavía no agregaste prendas.</p>';
     holder.querySelectorAll("[data-remove]").forEach(button => button.addEventListener("click", () => {
       cart.splice(Number(button.dataset.remove), 1);
@@ -164,7 +170,7 @@
     }));
     const total = cart.reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
     document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
-    document.getElementById("cartTotal").textContent = "Total: " + money(total);
+    document.getElementById("cartTotal").textContent = money(total);
     const lines = cart.map(item => "• " + item.product.name + " — " +
       [item.variant.size, item.variant.color].filter(Boolean).join(" / ") + " x " + item.quantity +
       " — " + money(Number(item.product.price) * item.quantity));
