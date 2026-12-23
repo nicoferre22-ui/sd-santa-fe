@@ -40,7 +40,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 24px;
     }
     .brand { display: flex; flex-direction: column; line-height: 1; min-width: max-content; }
-    .nav-cart { display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--line); border-radius:999px; font-size:12px; font-weight:650; white-space:nowrap; }
+    .nav-cart { cursor:pointer; font:inherit; color:var(--ink); background:transparent; display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border:1px solid var(--line); border-radius:999px; font-size:12px; font-weight:650; white-space:nowrap; }
     .cart-count { display:grid; place-items:center; min-width:21px; height:21px; padding:0 5px; border-radius:50%; background:var(--dark); color:#fff; font-size:10px; }
     .catalog-search { width:100%; max-width:420px; margin:0 0 18px; position:relative; }
     .catalog-search input { width:100%; min-height:48px; padding:0 16px 0 44px; border:1px solid #d6d5ce; border-radius:999px; background:#fff; color:var(--ink); font:inherit; font-size:14px; outline:none; }
@@ -144,7 +144,7 @@
     .about p { margin: 0; color: #686a63; max-width: 620px; font-size: 15px; line-height: 1.9; }
     .about-mark { font-size: 11px; letter-spacing: .22em; color: #81857a; margin-top: 22px; }
     .admin-section{border-top:1px solid var(--line)}.admin-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}.admin-form{display:grid;gap:12px;max-width:720px}.admin-form label{display:grid;gap:6px;font-size:12px;color:var(--muted)}.admin-form input,.admin-form textarea,.admin-form select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}.admin-form h3,.admin-list-wrap h3{font-size:17px;margin:8px 0}.admin-actions,.admin-toolbar,.admin-tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.admin-secondary,.admin-tab,.admin-item button{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:999px;cursor:pointer;font-size:12px}.admin-tabs{margin:22px 0}.admin-tab.active{background:var(--dark);color:#fff}.admin-product-list{display:grid;gap:8px;margin-top:14px}.admin-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:13px}.admin-item small{display:block;color:var(--muted)}.admin-item-actions{display:flex;gap:6px;flex-wrap:wrap}.admin-message{font-size:12px;color:var(--muted);min-height:18px}.admin-list-wrap,.variant-manager{margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}.nested-form{margin-top:12px}.admin-toolbar{justify-content:space-between}.admin-toolbar p{margin:0;font-size:13px}.admin-item img{width:46px;height:56px;object-fit:cover;border-radius:6px}.admin-item-main{display:flex;align-items:center;gap:12px;min-width:0}.admin-item-main span{overflow-wrap:anywhere}#adminPanel[hidden],#adminCategoriesTab[hidden],#adminProductsTab[hidden],#adminLogin[hidden]{display:none}
-    .product-controls{display:grid;gap:8px;margin-top:12px}.product-controls select,.product-controls input{width:100%;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--ink);font:inherit;font-size:12px}.product-controls button{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:999px;padding:10px;font-size:11px;cursor:pointer}.product-controls button:disabled{opacity:.4;cursor:not-allowed}.cart-items{display:grid;gap:10px}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row button{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--muted)}.cart-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}.contact-buttons{display:flex;flex-wrap:wrap;gap:10px}
+    .product-controls{display:grid;gap:8px;margin-top:12px}.product-controls select,.product-controls input{width:100%;padding:9px;border:1px solid var(--line);background:#fff;border-radius:8px;color:var(--ink);font:inherit;font-size:12px}.product-controls button{border:1px solid var(--ink);background:var(--ink);color:white;border-radius:999px;padding:10px;font-size:11px;cursor:pointer}.product-controls button:disabled{opacity:.4;cursor:not-allowed}.cart-overlay{position:fixed;inset:0;z-index:80;background:rgba(20,21,19,.45);opacity:0;visibility:hidden;transition:.22s}.cart-overlay.open{opacity:1;visibility:visible}.cart-drawer{position:absolute;right:0;top:0;height:100%;width:min(440px,100%);background:var(--paper);padding:26px;overflow:auto;box-shadow:-16px 0 50px rgba(0,0,0,.16);transform:translateX(100%);transition:.25s}.cart-overlay.open .cart-drawer{transform:translateX(0)}.cart-drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:12px}.cart-drawer-head h2{margin:0;font-size:27px}.cart-close{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:white;font-size:22px;cursor:pointer}.cart-subtotal{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;margin-top:22px;font-size:17px}.cart-hint{color:var(--muted);font-size:11px;margin-top:8px}.footer-contact{display:grid;gap:10px}.footer-contact a{display:flex;align-items:center;gap:8px;font-size:12px}.cart-items{display:grid;gap:10px}.cart-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.cart-row button{border:0;background:none;text-decoration:underline;cursor:pointer;color:var(--muted)}.cart-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:20px}.contact-buttons{display:flex;flex-wrap:wrap;gap:10px}
     footer { background: #e9e8e1; padding: 38px 24px; }
     .footer-inner { max-width: var(--max); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
     .footer-copy { color: var(--muted); font-size: 11px; }
@@ -206,12 +206,12 @@
         <strong>SD_SANTA FE</strong><span>URBAN & SPORT</span>
       </a>
       <div class="nav-links" id="navLinks">
-        <a href="#productos">Productos</a>
+        <a href="#productos">Catálogo</a>
         <a href="#nosotros">Nosotros</a>
         <a href="#contacto">Contacto</a>
       </div>
-      <a class="nav-cart" href="#carrito" aria-label="Ver carrito">Carrito <span class="cart-count" id="cartCount">0</span></a>
-      <a class="nav-cta" href="#productos">Ver colección ↗</a>
+      <button class="nav-cart" id="cartOpen" type="button" aria-label="Abrir carrito">Carrito <span class="cart-count" id="cartCount">0</span></button>
+      <a class="nav-cta" href="#productos">Ver catálogo ↗</a>
       <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
     </nav>
   </header>
@@ -236,7 +236,7 @@
     <div class="products-wrap" id="productos">
       <section class="section">
         <div class="section-head">
-          <div><div class="eyebrow">Lo que estabas buscando</div><h2>Destacados</h2></div>
+          <div><div class="eyebrow">Lo que estabas buscando</div><h2>Catálogo</h2></div>
           <p class="section-note">Estos son productos de muestra. Después cargamos tus fotos, talles, colores y precios reales.</p>
         </div>
         <label class="catalog-search"><input id="productSearch" type="search" placeholder="Buscar una prenda..." aria-label="Buscar productos"></label>
@@ -279,12 +279,11 @@
     </section>
   </main>
 
-<section class="section" id="carrito"><div class="section-head"><div><div class="eyebrow">Tu selección</div><h2>Carrito</h2></div><p class="section-note">Revisá las prendas y enviá tu consulta por WhatsApp.</p></div><div id="cartItems" class="cart-items"><p class="empty-note">Todavía no agregaste prendas.</p></div><div class="cart-actions"><strong id="cartTotal">Total: $0</strong><div class="contact-buttons"><a class="button" id="waContact1" target="_blank" rel="noopener">Enviar al 342 446-2049 ↗</a><a class="button" id="waContact2" target="_blank" rel="noopener">Enviar al 342 463-2865 ↗</a></div></div></section>
-  <footer id="contacto">
+<footer id="contacto">
     <div class="footer-inner">
       <a class="brand" href="#"><strong>SD_SANTA FE</strong><span>URBAN & SPORT</span></a>
       <div class="footer-copy">Santa Fe, Argentina · © <span id="year"></span> SD_SANTA FE</div>
-      <div class="social"><a id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a id="whatsappText" href="#">WhatsApp ↗</a></div>
+      <div class="footer-contact"><a class="social-link" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.2"/></svg>Instagram ↗</a><a class="social-link" id="whatsappText" href="#"><span>◉</span> WhatsApp · 342 446-2049</a><a class="social-link" href="https://wa.me/5493424632865" target="_blank" rel="noopener"><span>◉</span> WhatsApp · 342 463-2865</a></div>
     </div>
   </footer>
   <div class="detail-overlay" id="detailOverlay" aria-hidden="true">
@@ -294,8 +293,8 @@
       <div class="detail-content" id="detailContent"></div>
     </section>
   </div>
-  <div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
-  <a class="whatsapp" id="whatsappFloat" href="#" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">↗</a>
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true"><aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="cart-drawer-head"><h2 id="cartTitle">Tu carrito</h2><button class="cart-close" id="cartClose" type="button" aria-label="Cerrar">×</button></div><div id="cartItems" class="cart-items"><p class="empty-note">Todavía no agregaste prendas.</p></div><div class="cart-subtotal"><strong>Subtotal</strong><strong id="cartTotal">$0</strong></div><p class="cart-hint">La disponibilidad se confirma al coordinar tu compra.</p><div class="contact-buttons" style="display:grid;margin-top:20px"><a class="button" id="waContact1" target="_blank" rel="noopener">WhatsApp · 342 446-2049 ↗</a><a class="button" id="waContact2" target="_blank" rel="noopener">WhatsApp · 342 463-2865 ↗</a></div></aside></div><div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
+  <a class="whatsapp" id="whatsappFloat" href="#" aria-label="Contactar por WhatsApp" title="Contactar por WhatsApp">◉</a>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="catalog.js"></script>
