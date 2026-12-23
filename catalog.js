@@ -7,6 +7,9 @@
   const cart = [];
   let products = [];
   let categories = [];
+  let activeFilter = "todos";
+  let searchTerm = "";
+  let toastTimer;
   const money = v => new Intl.NumberFormat("es-AR", {style:"currency",currency:"ARS",maximumFractionDigits:0}).format(v || 0);
   const esc = v => String(v == null ? "" : v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 
@@ -31,13 +34,15 @@
     filters.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
       filters.querySelectorAll(".filter").forEach(item => item.classList.remove("active"));
       button.classList.add("active");
-      renderProducts(button.dataset.filter);
+      activeFilter = button.dataset.filter;
+      renderProducts(activeFilter);
     }));
   }
 
   function renderProducts(filter) {
     const grid = document.getElementById("productGrid");
-    const visible = products.filter(p => !filter || filter === "todos" || p.category_id === filter);
+    const selectedFilter = filter || activeFilter;
+    const visible = products.filter(p => (!selectedFilter || selectedFilter === "todos" || p.category_id === selectedFilter) && (!searchTerm || (p.name + " " + (p.description || "")).toLocaleLowerCase("es-AR").includes(searchTerm)));
     if (!visible.length) {
       grid.innerHTML = '<p class="empty-note">Todavía no hay prendas publicadas en esta categoría.</p>';
       return;
@@ -47,11 +52,12 @@
       const options = variants.map(v => '<option value="' + esc(v.id) + '">' +
         esc([v.size, v.color].filter(Boolean).join(" · ") || "Única") + ' — ' + v.stock + ' disponibles</option>').join("");
       const category = categories.find(c => c.id === p.category_id);
+      const availableStock = variants.reduce((sum, v) => sum + Number(v.stock || 0), 0);
       return '<article class="product"><div class="product-photo">' +
         (p.image_url ? '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + '" loading="lazy">' : '') +
         '<span class="product-label">' + esc(category ? category.name : "SD_SANTA FE") + '</span></div>' +
         '<div class="product-info"><div><div class="product-name">' + esc(p.name) + '</div><div class="product-type">' +
-        esc(p.description || "Urban & Sport") + '</div></div><div class="price">' + money(p.price) + '</div></div>' +
+        esc(p.description || "Urban & Sport") + '</div><div class="product-type">' + (availableStock ? availableStock + " disponibles" : "Sin stock") + '</div></div><div class="price">' + money(p.price) + '</div></div>' +
         '<div class="product-controls"><select id="variant-' + esc(p.id) + '" aria-label="Elegir talle y color" ' +
         (variants.length ? "" : "disabled") + '>' + (options || '<option>Sin stock disponible</option>') + '</select>' +
         '<input type="number" id="qty-' + esc(p.id) + '" min="1" max="99" value="1" aria-label="Cantidad">' +
@@ -76,7 +82,11 @@
         existing.quantity += quantity;
       } else cart.push({product, variant, quantity});
       renderCart();
-      document.getElementById("carrito").scrollIntoView({behavior:"smooth"});
+      const toast = document.getElementById("cartToast");
+      toast.textContent = "Prenda agregada al carrito";
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
     }));
   }
 
@@ -93,6 +103,7 @@
       renderCart();
     }));
     const total = cart.reduce((sum, item) => sum + Number(item.product.price) * item.quantity, 0);
+    document.getElementById("cartCount").textContent = cart.reduce((sum, item) => sum + item.quantity, 0);
     document.getElementById("cartTotal").textContent = "Total: " + money(total);
     const lines = cart.map(item => "• " + item.product.name + " — " +
       [item.variant.size, item.variant.color].filter(Boolean).join(" / ") + " x " + item.quantity +
@@ -126,6 +137,10 @@
       grid.innerHTML = '<p class="empty-note">No pudimos cargar las prendas. Revisá la conexión o las políticas de lectura de Supabase.</p>';
     }
   }
+  document.getElementById("productSearch").addEventListener("input", event => {
+    searchTerm = event.target.value.trim().toLocaleLowerCase("es-AR");
+    renderProducts(activeFilter);
+  });
   renderCart();
   loadCatalog();
 
