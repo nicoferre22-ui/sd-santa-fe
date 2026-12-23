@@ -19,9 +19,11 @@
   const heroImage = document.getElementById("heroImage");
   const introText = document.getElementById("heroIntro");
   const heroTag = document.getElementById("heroTag");
-  const heroDefaultImage = "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85";
-  const heroAboutImage = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Puente_colgante_Santa_Fe_1_atardecer.jpg/1280px-Puente_colgante_Santa_Fe_1_atardecer.jpg";
+  const heroDefaultImage = "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85&v=20261223";
+  const heroAboutImage = "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Puente_colgante_Santa_Fe_1_atardecer.jpg/1280px-Puente_colgante_Santa_Fe_1_atardecer.jpg?v=20261223";
   let aboutMode = false;
+  heroImage.src = heroDefaultImage;
+  heroImage.alt = "Ropa urbana en tonos neutros";
   whoToggle.addEventListener("click", () => {
     aboutMode = !aboutMode;
     const opening = aboutMode;
@@ -30,13 +32,13 @@
     whoToggle.setAttribute("aria-expanded", String(opening));
     whoPanel.setAttribute("aria-hidden", String(!opening));
     whoToggle.textContent = opening ? "Volver" : "Quiénes somos";
-    heroTag.textContent = opening ? "Puente Colgante · Santa Fe" : "Básicos que van con vos";
+    heroTag.textContent = "";
     heroImage.classList.add("image-fade");
     window.setTimeout(() => {
       heroImage.onload = () => heroImage.classList.remove("image-fade");
       heroImage.onerror = () => heroImage.classList.remove("image-fade");
       heroImage.src = opening ? heroAboutImage : heroDefaultImage;
-      heroImage.alt = opening ? "Puente Colgante de Santa Fe al atardecer. Fotografía de TitiNicola, CC BY-SA 4.0." : "Ropa urbana en tonos neutros";
+      heroImage.alt = opening ? "Vista del Puente Colgante de Santa Fe" : "Ropa urbana en tonos neutros";
       window.setTimeout(() => heroImage.classList.remove("image-fade"), 1100);
     }, 300);
   });
