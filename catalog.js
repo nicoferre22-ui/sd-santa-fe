@@ -16,12 +16,24 @@
   document.getElementById("instagramLink").href = "https://www.instagram.com/sd_santafe/";
   const whoToggle = document.getElementById("whoWeAreToggle");
   const whoPanel = document.getElementById("heroAboutPanel");
+  const heroImage = document.getElementById("heroImage");
+  const heroDefaultImage = "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1200&q=85";
+  const heroAboutImage = "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85";
+  let aboutMode = false;
   whoToggle.addEventListener("click", () => {
-    const opening = !whoPanel.classList.contains("open");
+    aboutMode = !aboutMode;
+    const opening = aboutMode;
     whoPanel.classList.toggle("open", opening);
     whoToggle.setAttribute("aria-expanded", String(opening));
     whoPanel.setAttribute("aria-hidden", String(!opening));
-    whoToggle.textContent = opening ? "Cerrar" : "Quiénes somos";
+    whoToggle.textContent = opening ? "Volver" : "Quiénes somos";
+    heroImage.classList.add("image-fade");
+    window.setTimeout(() => {
+      heroImage.src = opening ? heroAboutImage : heroDefaultImage;
+      heroImage.alt = opening ? "Estilo urbano y deportivo de SD Santa Fe" : "Ropa urbana en tonos neutros";
+      heroImage.onload = () => heroImage.classList.remove("image-fade");
+      window.setTimeout(() => heroImage.classList.remove("image-fade"), 650);
+    }, 300);
   });
   const cartOverlay=document.getElementById("cartOverlay");
   function openCart(){cartOverlay.classList.add("open");cartOverlay.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";}
@@ -31,7 +43,6 @@
   cartOverlay.addEventListener("click",e=>{if(e.target===cartOverlay)closeCart();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cartOverlay.classList.contains("open"))closeCart();});
   document.getElementById("year").textContent = new Date().getFullYear();
-  document.getElementById("whatsappFloat").href = "https://wa.me/" + CONTACTS[0];
   document.getElementById("whatsappText").href = "https://wa.me/" + CONTACTS[0];
   document.getElementById("menuToggle").addEventListener("click", () => {
     const links = document.getElementById("navLinks");
